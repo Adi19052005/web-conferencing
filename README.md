@@ -1,4 +1,4 @@
-# Zoom
+# Web Conferencing P2P
 A full stack video conferencing web application.
 
 ## Setup
