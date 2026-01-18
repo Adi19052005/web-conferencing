@@ -1,6 +1,9 @@
 import * as React from 'react';
 import Avatar from '@mui/material/Avatar';
 import Button from '@mui/material/Button';
+import ButtonGroup from '@mui/material/ButtonGroup';
+import Alert from '@mui/material/Alert';
+import Fade from '@mui/material/Fade';
 import CssBaseline from '@mui/material/CssBaseline';
 import TextField from '@mui/material/TextField';
 import FormControlLabel from '@mui/material/FormControlLabel';
@@ -17,9 +20,28 @@ import { Snackbar } from '@mui/material';
 
 
 
-// TODO remove, this demo shouldn't need to reset the theme.
-
-const defaultTheme = createTheme();
+// Custom corporate theme
+const defaultTheme = createTheme({
+    palette: {
+        primary: { main: '#2563eb' },
+        secondary: { main: '#64748b' },
+        background: { default: '#f8fafc' }
+    },
+    typography: {
+        fontFamily: ['Inter', 'Roboto', 'sans-serif'].join(','),
+        button: { textTransform: 'none' }
+    },
+    shape: { borderRadius: 12 },
+    components: {
+        MuiButton: {
+            styleOverrides: {
+                root: {
+                    transition: 'all 0.3s ease'
+                }
+            }
+        }
+    }
+});
 
 export default function Authentication() {
 
@@ -76,7 +98,7 @@ export default function Authentication() {
                     sm={4}
                     md={7}
                     sx={{
-                        backgroundImage: 'url(https://source.unsplash.com/random?wallpapers)',
+                        backgroundImage: 'linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%)',
                         backgroundRepeat: 'no-repeat',
                         backgroundColor: (t) =>
                             t.palette.mode === 'light' ? t.palette.grey[50] : t.palette.grey[900],
@@ -87,86 +109,95 @@ export default function Authentication() {
                 <Grid item xs={12} sm={8} md={5} component={Paper} elevation={6} square>
                     <Box
                         sx={{
-                            my: 8,
-                            mx: 4,
+                            my: 10,
+                            mx: 6,
                             display: 'flex',
                             flexDirection: 'column',
                             alignItems: 'center',
+                            maxWidth: 480
                         }}
                     >
-                        <Avatar sx={{ m: 1, bgcolor: 'secondary.main' }}>
+                        <Avatar sx={{ m: 1, bgcolor: 'primary.main' }}>
                             <LockOutlinedIcon />
                         </Avatar>
 
+                        <Typography variant="h4" sx={{ fontWeight: 600, mb: 3 }}>Welcome to Web Call</Typography>
 
-                        <div>
-                            <Button variant={formState === 0 ? "contained" : ""} onClick={() => { setFormState(0) }}>
-                                Sign In
-                            </Button>
-                            <Button variant={formState === 1 ? "contained" : ""} onClick={() => { setFormState(1) }}>
-                                Sign Up
-                            </Button>
-                        </div>
+                        <ButtonGroup variant="outlined" fullWidth size="large" sx={{ mb: 3, borderRadius: 2 }}>
+                            <Button variant={formState === 0 ? "contained" : "outlined"} onClick={() => { setFormState(0) }}>Sign In</Button>
+                            <Button variant={formState === 1 ? "contained" : "outlined"} onClick={() => { setFormState(1) }}>Sign Up</Button>
+                        </ButtonGroup>
 
-                        <Box component="form" noValidate sx={{ mt: 1 }}>
-                            {formState === 1 ? <TextField
-                                margin="normal"
-                                required
-                                fullWidth
-                                id="username"
-                                label="Full Name"
-                                name="username"
-                                value={name}
-                                autoFocus
-                                onChange={(e) => setName(e.target.value)}
-                            /> : <></>}
+                        <Fade in={true} timeout={800}>
+                            <Box component="form" noValidate sx={{ mt: 1, width: '100%' }}>
+                                {formState === 1 ? <TextField
+                                    margin="dense"
+                                    required
+                                    fullWidth
+                                    variant="outlined"
+                                    id="username"
+                                    label="Full Name"
+                                    name="username"
+                                    value={name}
+                                    autoFocus
+                                    onChange={(e) => setName(e.target.value)}
+                                    sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2 } }}
+                                /> : <></>}
 
-                            <TextField
-                                margin="normal"
-                                required
-                                fullWidth
-                                id="username"
-                                label="Username"
-                                name="username"
-                                value={username}
-                                autoFocus
-                                onChange={(e) => setUsername(e.target.value)}
+                                <TextField
+                                    margin="dense"
+                                    required
+                                    fullWidth
+                                    variant="outlined"
+                                    id="username"
+                                    label="Username"
+                                    name="username"
+                                    value={username}
+                                    autoFocus
+                                    onChange={(e) => setUsername(e.target.value)}
+                                    sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2 } }}
 
-                            />
-                            <TextField
-                                margin="normal"
-                                required
-                                fullWidth
-                                name="password"
-                                label="Password"
-                                value={password}
-                                type="password"
-                                onChange={(e) => setPassword(e.target.value)}
+                                />
+                                <TextField
+                                    margin="dense"
+                                    required
+                                    fullWidth
+                                    variant="outlined"
+                                    name="password"
+                                    label="Password"
+                                    value={password}
+                                    type="password"
+                                    onChange={(e) => setPassword(e.target.value)}
 
-                                id="password"
-                            />
+                                    id="password"
+                                    sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2 } }}
+                                />
 
-                            <p style={{ color: "red" }}>{error}</p>
+                                {error && <Alert severity="error" sx={{ mt: 2 }}>{error}</Alert>}
 
-                            <Button
-                                type="button"
-                                fullWidth
-                                variant="contained"
-                                sx={{ mt: 3, mb: 2 }}
-                                onClick={handleAuth}
-                            >
-                                {formState === 0 ? "Login " : "Register"}
-                            </Button>
-
-                        </Box>
+                                <Button
+                                    type="button"
+                                    fullWidth
+                                    variant="contained"
+                                    size="large"
+                                    sx={{ mt: 3, mb: 2, py: 1.5, borderRadius: 2, fontWeight: 600 }}
+                                    disableElevation
+                                    onClick={handleAuth}
+                                >
+                                    {formState === 0 ? "Login" : "Register"}
+                                </Button>
+                            </Box>
+                        </Fade>
                     </Box>
                 </Grid>
             </Grid>
 
             <Snackbar
-
                 open={open}
                 autoHideDuration={4000}
+                onClose={() => setOpen(false)}
+                anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
+                ContentProps={{ sx: { borderRadius: 2, fontWeight: 500 } }}
                 message={message}
             />
 

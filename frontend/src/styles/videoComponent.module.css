@@ -1,42 +1,54 @@
 .meetVideoContainer {
     position: relative;
-    height: 100vh;
-    background: rgb(1, 4, 48);
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    transition: all var(--transition-base);
 }
 
 .meetUserVideo {
     position: absolute;
-    bottom: 10vh;
-    height: 20vh;
+    bottom: 8vh;
+    height: 22vh;
     width: auto;
-    left: 0;
-    border-radius: 20px;
+    left: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    border: 3px solid rgba(255,255,255,0.2);
+    transition: transform var(--transition-base);
 }
 
 .buttonContainers {
     position: absolute;
-    width: 100vw;
-    bottom: 0;
+    width: calc(100% - 4rem);
+    left: 2rem;
+    bottom: 1.5rem;
     text-align: center;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+    padding: 1.5rem;
+    border-radius: 20px 20px 20px 20px;
 }
 
 .buttonContainers svg {
-    font-size: 3rem;
+    font-size: 2.2rem;
+    transition: transform var(--transition-fast);
 }
 
 .conferenceView { 
-
-    display: flex;
-    
-    padding: 10px;
-    gap: 10px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    padding: 2rem;
 }
 
 .conferenceView  video {
-    width: 40vw;
-    height: 20vh;
-    min-width: 30vw;
-    border-radius: 10px;
+    width: 100%;
+    height: auto;
+    min-height: 250px;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    border: 2px solid rgba(255,255,255,0.1);
+    transition: transform var(--transition-base);
 }
 
 .chatRoom {
@@ -44,9 +56,12 @@
     height: 90vh;
     right: 0;
     background: white;
-    border-radius: 10px;
+    border-left: 1px solid var(--border-color);
+    border-radius: 16px 0 0 16px;
     width: 30vw;
     padding-inline: 20px;
+    box-shadow: -4px 0 20px rgba(0, 0, 0, 0.2);
+    animation: slideInRight 0.6s ease-out;
 }
 
 .chatContainer {
@@ -55,7 +70,42 @@
 }
 
 
+.chattingDisplay {
+    overflow-y: auto;
+    max-height: calc(90vh - 200px);
+    padding: 1rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary-light) var(--background-main);
+}
+
+/* Webkit scrollbar */
+.chattingDisplay::-webkit-scrollbar { width: 8px; }
+.chattingDisplay::-webkit-scrollbar-track { background: var(--background-main); border-radius: 8px; }
+.chattingDisplay::-webkit-scrollbar-thumb { background: var(--primary-light); border-radius: 8px; }
+
 .chattingArea {
     position: absolute;
     bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    gap: 0.75rem;
+    padding: 1rem;
+    background: var(--background-main);
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
 }
+
+@keyframes slideInRight {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fadeInUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.meetUserVideo:hover { transform: scale(1.02); }
+
+.buttonContainers svg:hover { transform: scale(1.06); }

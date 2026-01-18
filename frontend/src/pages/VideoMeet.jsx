@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import io from "socket.io-client";
-import { Badge, IconButton, TextField } from '@mui/material';
+import { Badge, IconButton, TextField, Paper, Typography, Box } from '@mui/material';
 import { Button } from '@mui/material';
 import VideocamIcon from '@mui/icons-material/Videocam';
 import VideocamOffIcon from '@mui/icons-material/VideocamOff'
@@ -55,6 +55,8 @@ export default function VideoMeetComponent() {
     let [username, setUsername] = useState("");
 
     const videoRef = useRef([])
+
+    const chatDisplayRef = useRef();
 
     let [videos, setVideos] = useState([])
 
@@ -429,6 +431,12 @@ export default function VideoMeetComponent() {
         }
     };
 
+    useEffect(() => {
+        if (chatDisplayRef.current) {
+            chatDisplayRef.current.scrollTop = chatDisplayRef.current.scrollHeight;
+        }
+    }, [messages]);
+
 
 
     let sendMessage = () => {
@@ -451,19 +459,19 @@ export default function VideoMeetComponent() {
 
             {askForUsername === true ?
 
-                <div>
+                <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2, mt: 8 }}>
+                    <Paper sx={{ padding: 4, borderRadius: '16px', boxShadow: 'var(--shadow-lg)', maxWidth: 500, width: '100%', backgroundColor: 'var(--background-paper)' }}>
+                        <Typography variant="h4" sx={{ fontWeight: 700, color: 'var(--text-primary)', mb: 2, textAlign: 'center' }}>Enter Lobby</Typography>
 
+                        <TextField fullWidth id="username" label="Username" value={username} onChange={e => setUsername(e.target.value)} variant="outlined" sx={{ mb: 3, '& .MuiOutlinedInput-root': { borderRadius: 2 }, '& .MuiOutlinedInput-root.Mui-focused': { boxShadow: '0 0 0 4px rgba(37, 99, 235, 0.06)' } }} />
 
-                    <h2>Enter into Lobby </h2>
-                    <TextField id="outlined-basic" label="Username" value={username} onChange={e => setUsername(e.target.value)} variant="outlined" />
-                    <Button variant="contained" onClick={connect}>Connect</Button>
+                        <Button variant="contained" fullWidth size="large" onClick={connect} sx={{ backgroundColor: 'var(--primary-main)', '&:hover': { backgroundColor: 'var(--primary-dark)' }, borderRadius: 2 }}>Connect</Button>
 
-
-                    <div>
-                        <video ref={localVideoref} autoPlay muted></video>
-                    </div>
-
-                </div> :
+                        <Box sx={{ mt: 3 }}>
+                            <video ref={localVideoref} autoPlay muted style={{ width: '100%', borderRadius: 12, boxShadow: 'var(--shadow-md)', marginTop: 12 }}></video>
+                        </Box>
+                    </Paper>
+                </Box> :
 
 
                 <div className={styles.meetVideoContainer}>
@@ -471,27 +479,25 @@ export default function VideoMeetComponent() {
                     {showModal ? <div className={styles.chatRoom}>
 
                         <div className={styles.chatContainer}>
-                            <h1>Chat</h1>
+                            <Typography variant="h5" sx={{ fontWeight: 700, mb: 2 }}>Chat</Typography>
 
-                            <div className={styles.chattingDisplay}>
+                            <div className={styles.chattingDisplay} ref={chatDisplayRef}>
 
                                 {messages.length !== 0 ? messages.map((item, index) => {
-
-                                    console.log(messages)
                                     return (
-                                        <div style={{ marginBottom: "20px" }} key={index}>
-                                            <p style={{ fontWeight: "bold" }}>{item.sender}</p>
-                                            <p>{item.data}</p>
-                                        </div>
+                                        <Paper key={index} sx={{ padding: 2, marginBottom: 1.5, borderRadius: '12px', backgroundColor: 'var(--background-main)' }}>
+                                            <Typography variant="subtitle2" sx={{ fontWeight: 600, color: 'var(--primary-main)', mb: 0.5 }}>{item.sender}</Typography>
+                                            <Typography variant="body2" sx={{ color: 'var(--text-primary)' }}>{item.data}</Typography>
+                                        </Paper>
                                     )
-                                }) : <p>No Messages Yet</p>}
+                                }) : <Typography color="text.secondary">No Messages Yet</Typography>}
 
 
                             </div>
 
                             <div className={styles.chattingArea}>
-                                <TextField value={message} onChange={(e) => setMessage(e.target.value)} id="outlined-basic" label="Enter Your chat" variant="outlined" />
-                                <Button variant='contained' onClick={sendMessage}>Send</Button>
+                                <TextField fullWidth value={message} onChange={(e) => setMessage(e.target.value)} id="outlined-basic" label="Enter Your chat" variant="outlined" sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2 } }} />
+                                <Button variant='contained' size='large' onClick={sendMessage} sx={{ ml: 1, backgroundColor: 'var(--primary-main)', '&:hover': { backgroundColor: 'var(--primary-dark)' } }}>Send</Button>
                             </div>
 
 
@@ -500,30 +506,29 @@ export default function VideoMeetComponent() {
 
 
                     <div className={styles.buttonContainers}>
-                        <IconButton onClick={handleVideo} style={{ color: "white" }}>
+                        <IconButton onClick={handleVideo} size="large" sx={{ backgroundColor: 'rgba(255,255,255,0.06)', color: 'white', margin: 1, '&:hover': { backgroundColor: 'rgba(255,255,255,0.12)', transform: 'scale(1.1)' }, transition: 'all var(--transition-fast)' }}>
                             {(video === true) ? <VideocamIcon /> : <VideocamOffIcon />}
                         </IconButton>
-                        <IconButton onClick={handleEndCall} style={{ color: "red" }}>
-                            <CallEndIcon  />
+                        <IconButton onClick={handleEndCall} size="large" sx={{ backgroundColor: 'var(--accent-error)', color: 'white', margin: 1, '&:hover': { backgroundColor: '#dc2626', transform: 'scale(1.1)' } }}>
+                            <CallEndIcon />
                         </IconButton>
-                        <IconButton onClick={handleAudio} style={{ color: "white" }}>
+                        <IconButton onClick={handleAudio} size="large" sx={{ backgroundColor: 'rgba(255,255,255,0.06)', color: 'white', margin: 1, '&:hover': { backgroundColor: 'rgba(255,255,255,0.12)', transform: 'scale(1.1)' }, transition: 'all var(--transition-fast)' }}>
                             {audio === true ? <MicIcon /> : <MicOffIcon />}
                         </IconButton>
 
                         {screenAvailable === true ?
-                            <IconButton onClick={handleScreen} style={{ color: "white" }}>
+                            <IconButton onClick={handleScreen} size="large" sx={{ backgroundColor: 'rgba(255,255,255,0.06)', color: 'white', margin: 1, '&:hover': { backgroundColor: 'rgba(255,255,255,0.12)', transform: 'scale(1.1)' }, transition: 'all var(--transition-fast)' }}>
                                 {screen === true ? <ScreenShareIcon /> : <StopScreenShareIcon />}
                             </IconButton> : <></>}
 
-                        <Badge badgeContent={newMessages} max={999} color='orange'>
-                            <IconButton onClick={() => setModal(!showModal)} style={{ color: "white" }}>
-                                <ChatIcon />                        </IconButton>
+                        <Badge badgeContent={newMessages} max={999} sx={{ '& .MuiBadge-badge': { backgroundColor: 'var(--accent-warning)', color: 'white', fontWeight: 600 } }}>
+                            <IconButton onClick={() => setModal(!showModal)} size="large" sx={{ backgroundColor: 'rgba(255,255,255,0.06)', color: 'white', margin: 1 }}> <ChatIcon /> </IconButton>
                         </Badge>
 
                     </div>
 
 
-                    <video className={styles.meetUserVideo} ref={localVideoref} autoPlay muted></video>
+                    <video className={styles.meetUserVideo} ref={localVideoref} autoPlay muted style={{ borderRadius: 16, boxShadow: '0 10px 25px rgba(0,0,0,0.3)', border: '3px solid rgba(255,255,255,0.12)' }}></video>
 
                     <div className={styles.conferenceView}>
                         {videos.map((video) => (
@@ -537,6 +542,7 @@ export default function VideoMeetComponent() {
                                         }
                                     }}
                                     autoPlay
+                                    style={{ borderRadius: 16, boxShadow: '0 8px 20px rgba(0,0,0,0.3)', border: '2px solid rgba(255,255,255,0.1)', width: '100%', height: 'auto', minHeight: 250, objectFit: 'cover', transition: 'transform var(--transition-base)' }}
                                 >
                                 </video>
                             </div>
